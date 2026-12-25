@@ -25,5 +25,6 @@ Start it under Actions > ios > Run workflow. It builds the app for the iPhone si
 - Own name, package name, icon and start screen instead of the template's.
 - On Android the only permission is internet access. On iPhone the app asks for none.
 - The website's download button does nothing in an Android web view, so the app has a copy button.
+- On iPhone the page stays clear of the clock and camera cut-out, and fields no longer make the screen zoom in.
 
 Made by [Volution Technology](https://volutiontechnology.com). No licence is given for reuse; the parts from Capacitor keep their own.
