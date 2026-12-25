@@ -1,0 +1,19 @@
+{
+  "name": "ai-app-to-play-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Our own demo web app, wrapped with Capacitor and built as a signed Android release.",
+  "scripts": {
+    "sync": "cap sync android",
+    "assets": "npx --yes @capacitor/assets@4 generate --android",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "type": "module"
+}

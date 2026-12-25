@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booking Form Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar">Demo by Volution Technology, with sample data. Nothing is sent.</div>
+<main>
+  <h1>Form to Google Sheet to reminder email</h1>
+  <p class="lead">Fill in the form like a customer would. A new row lands in the sheet below, and you can see the reminder email the workflow would send the day before the booking.</p>
+
+  <section class="card">
+    <h2>1. The form</h2>
+    <form id="f" novalidate>
+      <label>Name<input name="name" autocomplete="off" placeholder="Jordan Lee"><span class="err" data-for="name"></span></label>
+      <label>Email<input name="email" type="email" autocomplete="off" placeholder="jordan@example.com"><span class="err" data-for="email"></span></label>
+      <label>Service<select name="service"><option value="">Choose one</option></select><span class="err" data-for="service"></span></label>
+      <label>Booking date<input name="date" type="date"><span class="err" data-for="date"></span></label>
+      <label class="wide">Notes (optional)<input name="notes" autocomplete="off" placeholder="Anything we should know?"></label>
+      <button type="submit">Submit sample form</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>2. The Google Sheet</h2>
+    <p class="hint">Sample rows are already there. Your submission is added at the bottom. This is a picture of a sheet, not a real one.</p>
+    <div class="sheet-wrap"><table id="sheet"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>3. The reminder email</h2>
+    <p class="hint">Click any row to preview its reminder. It is only shown here, never sent.</p>
+    <div id="mail" class="mail"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Get the workflow</h2>
+    <p>This is the same flow as an n8n workflow: Webhook, add a row to Google Sheets, wait until 09:00 the day before, send the email. Paste it into an empty n8n workflow, then choose your own Google and Gmail credentials and paste your spreadsheet ID.</p>
+    <button type="button" id="dl">Copy n8n workflow (.json)</button>
+    <p class="hint" id="dl-msg" role="status"></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
