@@ -7,16 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Standard GitHub runner (macos-26 has Xcode 26, xcode-27 has Xcode 27)
+        description: Standard GitHub runner (macos-26 and the Intel one have Xcode 26, xcode-27 has Xcode 27)
         type: choice
         default: macos-26
-        options: [macos-26, xcode-27]
+        options: [macos-26, macos-26-intel, xcode-27]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios
+  group: ios-${{ inputs.runner }}
   cancel-in-progress: false
 
 env:
