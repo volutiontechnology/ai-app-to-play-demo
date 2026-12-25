@@ -10,9 +10,11 @@ bad() { echo "::error::$1"; RC=1; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/ui.xml"; }
 has() { ui; grep -qF "$1" "$OUT/ui.xml"; }
-# Press the element whose text is $1; scroll down up to 6 times to find it.
+# Press the element whose text is $1; scroll down up to 8 times to find it.
 press() {
-  for _ in 1 2 3 4 5 6 7; do
+  # An open keyboard covers half the page and would catch the swipes: Back closes it.
+  adb shell dumpsys input_method | grep -q "mInputShown=true" && { adb shell input keyevent 4; sleep 1; }
+  for _ in 1 2 3 4 5 6 7 8; do
     ui
     XY=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys, xml.etree.ElementTree as E
