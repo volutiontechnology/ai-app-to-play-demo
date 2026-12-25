@@ -20,10 +20,10 @@ appId: com.volutiontechnology.formtosheetdemo
     visible: "Please enter a name."
     timeout: 10000
 - takeScreenshot: 2-form-errors
-# The keyboard stays open on iPhone after a tap on plain text, so this scrolls in the part above it.
+# The keyboard stays open on iPhone after a tap on plain text. Its own Done button closes it.
+- tapOn: "Done"
 - scrollUntilVisible:
     element: "Copy n8n workflow.*"
-    speed: 70
     timeout: 120000
 - tapOn: "Copy n8n workflow.*"
 - extendedWaitUntil:

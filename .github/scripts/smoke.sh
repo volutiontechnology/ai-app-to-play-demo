@@ -9,7 +9,8 @@ PKG=$("$AAPT" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p"
 bad() { echo "::error::$1"; RC=1; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/ui.xml"; }
-has() { ui; grep -qF "$1" "$OUT/ui.xml"; }
+# The first reading after a change can come back empty, so look up to 5 times.
+has() { for _ in 1 2 3 4 5; do ui; grep -qF "$1" "$OUT/ui.xml" && return 0; sleep 2; done; return 1; }
 # Press the element whose text is $1; scroll down up to 8 times to find it.
 press() {
   # An open keyboard covers half the page and would catch the swipes: Back closes it.
