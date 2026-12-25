@@ -23,3 +23,11 @@ test('package name and app name are ours, not a template', () => {
   assert.match(read('android/app/build.gradle'), /applicationId "com\.volutiontechnology\.formtosheetdemo"/);
   assert.match(read('android/app/src/main/res/values/strings.xml'), /Booking Form Demo/);
 });
+test('the iPhone app has our name and package name and asks for no permission', () => {
+  const plist = read('ios/App/App/Info.plist'), project = read('ios/App/App.xcodeproj/project.pbxproj');
+  assert.match(plist, /Booking Form Demo/);
+  assert.doesNotMatch(plist, /UsageDescription/);
+  const ids = [...project.matchAll(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/g)].map((m) => m[1]);
+  assert.ok(ids.length > 0 && ids.every((id) => id === 'com.volutiontechnology.formtosheetdemo'));
+  assert.doesNotMatch(project, /DEVELOPMENT_TEAM/);
+});

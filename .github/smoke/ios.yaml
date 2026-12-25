@@ -1,0 +1,26 @@
+# Start the app, press two buttons, take pictures. Texts are regular expressions.
+appId: com.volutiontechnology.formtosheetdemo
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Form to Google Sheet to reminder email"
+    timeout: 60000
+- takeScreenshot: 1-start
+- scrollUntilVisible:
+    element: "Submit sample form"
+    centerElement: true
+- tapOn: "Submit sample form"
+- extendedWaitUntil:
+    visible: "Please enter a name."
+    timeout: 10000
+- takeScreenshot: 2-form-errors
+# A tap on plain text closes the keyboard, which would catch the next scroll.
+- tapOn: "1. The form"
+- scrollUntilVisible:
+    element: "Copy n8n workflow.*"
+    centerElement: true
+- tapOn: "Copy n8n workflow.*"
+- extendedWaitUntil:
+    visible: "Workflow copied."
+    timeout: 10000
+- takeScreenshot: 3-copied
