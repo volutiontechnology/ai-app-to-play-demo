@@ -5,20 +5,26 @@ appId: com.volutiontechnology.formtosheetdemo
 - extendedWaitUntil:
     visible: "Form to Google Sheet to reminder email"
     timeout: 60000
+- takeScreenshot: 0-first-moment
+# The text can be read before the slow simulator has drawn it. Nothing matches here: this only waits 15 seconds.
+- extendedWaitUntil:
+    visible: "wait 15 seconds"
+    timeout: 15000
+    optional: true
 - takeScreenshot: 1-start
 - scrollUntilVisible:
     element: "Submit sample form"
-    centerElement: true
+    timeout: 120000
 - tapOn: "Submit sample form"
 - extendedWaitUntil:
     visible: "Please enter a name."
     timeout: 10000
 - takeScreenshot: 2-form-errors
-# A tap on plain text closes the keyboard, which would catch the next scroll.
-- tapOn: "1. The form"
+# The keyboard stays open on iPhone after a tap on plain text, so this scrolls in the part above it.
 - scrollUntilVisible:
     element: "Copy n8n workflow.*"
-    centerElement: true
+    speed: 70
+    timeout: 120000
 - tapOn: "Copy n8n workflow.*"
 - extendedWaitUntil:
     visible: "Workflow copied."

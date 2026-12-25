@@ -22,3 +22,8 @@ tbody tr{cursor:pointer}tbody tr:focus-visible{outline:2px solid #0b6bcb;outline
 .mail dt{font-size:12px;color:#52606d;text-transform:uppercase}.mail dd{margin:0 0 8px}.mail pre{white-space:pre-wrap;font:inherit;margin:0}
 .tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;background:#e3f4ea;color:#14663a}.tag.now{background:#fff3cd;color:#7a5a00}.tag.skipped{background:#fde7e5;color:#b42318}
 @media(max-width:600px){form{grid-template-columns:1fr}main{padding:10px}button{width:100%}}
+/* iPhone: keep the page out from under the clock and camera cut-out, also while scrolling. The inset is 0 elsewhere. */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#f4f6f8}
+/* iPhone zooms into a field whose text is smaller than 16px and stays zoomed in. */
+input,select{font-size:16px}
